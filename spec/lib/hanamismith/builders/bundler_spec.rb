@@ -54,7 +54,7 @@ RSpec.describe Hanamismith::Builders::Bundler do
           group :test do
             gem "capybara", "~> 3.40"
             gem "capybara-validate_html5", "~> 2.1"
-            gem "cuprite", "~> 0.17"
+            gem "cuprite", "~> 1.0"
             gem "database_cleaner-sequel", "~> 2.0"
             gem "launchy", "~> 3.1"
             gem "rack-test", "~> 2.2"
@@ -119,7 +119,7 @@ RSpec.describe Hanamismith::Builders::Bundler do
           group :test do
             gem "capybara", "~> 3.40"
             gem "capybara-validate_html5", "~> 2.1"
-            gem "cuprite", "~> 0.17"
+            gem "cuprite", "~> 1.0"
             gem "database_cleaner-sequel", "~> 2.0"
             gem "launchy", "~> 3.1"
             gem "rack-test", "~> 2.2"
