@@ -11,9 +11,17 @@ module Hanamismith
       def call
         super
 
-        %i[groups hanami main persistence quality devtest development test].each do |name|
-          __send__ :"insert_#{name}"
-        end
+        %i[
+          groups
+          hanami
+          main
+          persistence
+          quality
+          development
+          development_cli
+          development_test
+          test
+        ].each { __send__ :"insert_#{it}" }
 
         remove_zeitwerk
         true
@@ -25,6 +33,7 @@ module Hanamismith
         return unless settings.build_minimum
 
         with_template.append <<~CONTENT
+
           group :development do
           end
 
@@ -35,13 +44,13 @@ module Hanamismith
 
       def insert_hanami
         with_template.insert_after "source", <<~CONTENT.strip
-          gem "hanami", "~> 3.0"
-          gem "hanami-action", "~> 3.0"
-          gem "hanami-assets", "~> 3.0"
-          gem "hanami-db", "~> 3.0"
-          gem "hanami-mailer", "~> 3.0"
-          gem "hanami-router", "~> 3.0"
-          gem "hanami-view", "~> 3.0"
+          gem "hanami", "~> 3.1"
+          gem "hanami-action", "~> 3.1"
+          gem "hanami-assets", "~> 3.1"
+          gem "hanami-db", "~> 3.1"
+          gem "hanami-mailer", "~> 3.1"
+          gem "hanami-router", "~> 3.1"
+          gem "hanami-view", "~> 3.1"
         CONTENT
       end
 
@@ -73,20 +82,28 @@ module Hanamismith
         with_template.insert_after(/group :quality/, %(  gem "rubocop-sequel", "~> 0.4"\n))
       end
 
-      def insert_devtest
-        with_template.insert_before(/group :development/, <<~CONTENT)
+      def insert_development
+        with_template.insert_after(/group :development do/, <<~CONTENT.gsub("gem", "  gem"))
+          gem "hanami-webconsole", "~> 3.1"
+          gem "localhost", "~> 1.8"
+        CONTENT
+      end
 
-          group :development, :test do
-            gem "dotenv", "~> 3.2"
+      def insert_development_cli
+        with_template.insert_before(/group :test/, <<~CONTENT)
+          group :development, :cli do
+            gem "hanami-reloader", "~> 3.1"
           end
 
         CONTENT
       end
 
-      def insert_development
-        with_template.insert_after(/group :development do/, <<~CONTENT.gsub("gem", "  gem"))
-          gem "hanami-webconsole", "~> 3.0"
-          gem "localhost", "~> 1.8"
+      def insert_development_test
+        with_template.insert_before(/group :test/, <<~CONTENT)
+          group :development, :test do
+            gem "dotenv", "~> 3.2"
+          end
+
         CONTENT
       end
 

@@ -17,7 +17,7 @@ RSpec.describe Hanamismith::Builders::Puma::Procfile do
 
     it "builds production file" do
       expect(temp_dir.join("test/Procfile").read).to eq(
-        "web: bundle exec puma --config ./config/puma.rb\n" \
+        "web: bundle exec hanami server\n" \
         "assets: bundle exec hanami assets compile\n" \
         "migrate: bundle exec hanami db migrate\n"
       )
@@ -25,7 +25,7 @@ RSpec.describe Hanamismith::Builders::Puma::Procfile do
 
     it "builds development file" do
       expect(temp_dir.join("test/Procfile.dev").read).to eq(
-        "web: bundle exec puma --config ./config/puma.rb\n" \
+        "web: bundle exec hanami server\n" \
         "assets: bundle exec hanami assets watch\n"
       )
     end

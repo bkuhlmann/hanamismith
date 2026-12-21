@@ -26,12 +26,12 @@ RSpec.describe Hanamismith::Builders::Node do
           "type": "module",
           "keywords": ["hanami", "htmx", "ruby"],
           "dependencies": {
-            "esbuild": "^0.28.1",
-            "hanami-assets": "^3.0.0",
-            "htmx.org": "^2.0.10"
+            "esbuild": "^0.28.2",
+            "hanami-assets": "^3.1.0",
+            "htmx.org": "^4.0.2"
           },
           "allowScripts": {
-            "esbuild@0.28.1": true
+            "esbuild@0.28.2": true
           }
         }
       CONTENT

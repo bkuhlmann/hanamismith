@@ -34,21 +34,25 @@ RSpec.describe Hanamismith::Builders::Bundler do
           gem "i18n", "~> 1.15"
           gem "puma", "~> 8.0"
           gem "rack-attack", "~> 6.8"
-          gem "hanami", "~> 3.0"
-          gem "hanami-action", "~> 3.0"
-          gem "hanami-assets", "~> 3.0"
-          gem "hanami-db", "~> 3.0"
-          gem "hanami-mailer", "~> 3.0"
-          gem "hanami-router", "~> 3.0"
-          gem "hanami-view", "~> 3.0"
+          gem "hanami", "~> 3.1"
+          gem "hanami-action", "~> 3.1"
+          gem "hanami-assets", "~> 3.1"
+          gem "hanami-db", "~> 3.1"
+          gem "hanami-mailer", "~> 3.1"
+          gem "hanami-router", "~> 3.1"
+          gem "hanami-view", "~> 3.1"
+
+          group :development do
+            gem "hanami-webconsole", "~> 3.1"
+            gem "localhost", "~> 1.8"
+          end
+
+          group :development, :cli do
+            gem "hanami-reloader", "~> 3.1"
+          end
 
           group :development, :test do
             gem "dotenv", "~> 3.2"
-          end
-
-          group :development do
-            gem "hanami-webconsole", "~> 3.0"
-            gem "localhost", "~> 1.8"
           end
 
           group :test do
@@ -86,13 +90,13 @@ RSpec.describe Hanamismith::Builders::Bundler do
           gem "i18n", "~> 1.15"
           gem "puma", "~> 8.0"
           gem "rack-attack", "~> 6.8"
-          gem "hanami", "~> 3.0"
-          gem "hanami-action", "~> 3.0"
-          gem "hanami-assets", "~> 3.0"
-          gem "hanami-db", "~> 3.0"
-          gem "hanami-mailer", "~> 3.0"
-          gem "hanami-router", "~> 3.0"
-          gem "hanami-view", "~> 3.0"
+          gem "hanami", "~> 3.1"
+          gem "hanami-action", "~> 3.1"
+          gem "hanami-assets", "~> 3.1"
+          gem "hanami-db", "~> 3.1"
+          gem "hanami-mailer", "~> 3.1"
+          gem "hanami-router", "~> 3.1"
+          gem "hanami-view", "~> 3.1"
           gem "bootsnap", "~> 1.24"
           gem "dry-monads", "~> 1.11"
           gem "refinements", "~> 14.3"
@@ -105,15 +109,18 @@ RSpec.describe Hanamismith::Builders::Bundler do
             gem "simplecov", "~> 1.3", require: false
           end
 
+          group :development do
+            gem "hanami-webconsole", "~> 3.1"
+            gem "localhost", "~> 1.8"
+            gem "rake", "~> 13.4"
+          end
+
+          group :development, :cli do
+            gem "hanami-reloader", "~> 3.1"
+          end
 
           group :development, :test do
             gem "dotenv", "~> 3.2"
-          end
-
-          group :development do
-            gem "hanami-webconsole", "~> 3.0"
-            gem "localhost", "~> 1.8"
-            gem "rake", "~> 13.4"
           end
 
           group :test do
