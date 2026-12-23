@@ -18,7 +18,7 @@ RSpec.describe Hanamismith::Builders::Core do
 
         module Test
           module DB
-            # The application database base relation.
+            # The application root relation.
             class Relation < Hanami::DB::Relation
             end
           end
@@ -34,7 +34,7 @@ RSpec.describe Hanamismith::Builders::Core do
 
         module Test
           module DB
-            # The application database base repository.
+            # The application root repository.
             class Repository < Hanami::DB::Repo
             end
           end
@@ -50,7 +50,7 @@ RSpec.describe Hanamismith::Builders::Core do
 
         module Test
           module DB
-            # The application database base struct.
+            # The application root struct.
             class Struct < Hanami::DB::Struct
             end
           end
@@ -67,7 +67,7 @@ RSpec.describe Hanamismith::Builders::Core do
         require "hanami/action"
 
         module Test
-          # The application base action.
+          # The application root action.
           class Action < Hanami::Action
           end
         end
@@ -83,7 +83,7 @@ RSpec.describe Hanamismith::Builders::Core do
         require "dry/validation"
 
         module Test
-          # The application base contract.
+          # The application root contract.
           class Contract < Dry::Validation::Contract
             config.messages.backend = :i18n
 
@@ -107,7 +107,7 @@ RSpec.describe Hanamismith::Builders::Core do
         require "hanami/mailer"
 
         module Test
-          # The application base mailer.
+          # The application root mailer.
           class Mailer < Hanami::Mailer
           end
         end
@@ -123,7 +123,7 @@ RSpec.describe Hanamismith::Builders::Core do
         require "hanami/view"
 
         module Test
-          # The application base view.
+          # The application root view.
           class View < Hanami::View
           end
         end
@@ -137,7 +137,7 @@ RSpec.describe Hanamismith::Builders::Core do
         require "hanami"
 
         module Test
-          # The application base configuration.
+          # The application configuration.
           class App < Hanami::App
             RubyVM::YJIT.enable
 
@@ -167,7 +167,7 @@ RSpec.describe Hanamismith::Builders::Core do
 
       expect(temp_dir.join("test/config/routes.rb").read).to eq(<<~CONTENT)
         module Test
-          # The application base routes.
+          # The application routes.
           class Routes < Hanami::Routes
             slice(:health, at: "/up") { root to: "show" }
             slice(:home, at: "/") { root to: "show" }
@@ -186,7 +186,7 @@ RSpec.describe Hanamismith::Builders::Core do
 
       expect(temp_dir.join("test/config/routes.rb").read).to eq(<<~CONTENT)
         module Test
-          # The application base routes.
+          # The application routes.
           class Routes < Hanami::Routes
             slice(:health, at: "/up") { root to: "show" }
             slice(:home, at: "/") { root to: "show" }
@@ -202,7 +202,7 @@ RSpec.describe Hanamismith::Builders::Core do
 
       expect(temp_dir.join("test/config/settings.rb").read).to eq(<<~CONTENT)
         module Test
-          # The application base settings.
+          # The application settings.
           class Settings < Hanami::Settings
             setting :app_secret, constructor: Types::String.constrained(filled: true)
           end

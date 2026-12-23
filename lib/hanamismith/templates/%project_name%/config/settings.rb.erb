@@ -1,5 +1,5 @@
 <% namespace do %>
-  # The application base settings.
+  # The application settings.
   class Settings < Hanami::Settings
     setting :app_secret, constructor: Types::String.constrained(filled: true)
   end
