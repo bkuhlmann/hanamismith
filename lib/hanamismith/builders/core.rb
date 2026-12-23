@@ -78,6 +78,11 @@ module Hanamismith
         end
       end
 
+      def add_public_robots
+        path = "%project_name%/public/robots.txt.erb"
+        builder.call(settings.with(template_path: path)).render
+      end
+
       def add_log_directory
         builder.call(settings.with(template_path: "%project_name%/log")).make_path
       end

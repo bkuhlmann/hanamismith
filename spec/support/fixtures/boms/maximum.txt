@@ -68,6 +68,7 @@ test/package.json
 test/public/.well-known/security.txt
 test/public/404.html
 test/public/500.html
+test/public/robots.txt
 test/slices/health/action.rb
 test/slices/health/actions/show.rb
 test/slices/health/templates/show.html.erb

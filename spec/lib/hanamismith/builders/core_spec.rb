@@ -231,16 +231,6 @@ RSpec.describe Hanamismith::Builders::Core do
       expect(temp_dir.join("test/config/db/migrate").exist?).to be(true)
     end
 
-    it "builds public HTTP 404 error page" do
-      builder.call
-      expect(temp_dir.join("test/public/404.html").exist?).to be(true)
-    end
-
-    it "builds public HTTP 500 error page" do
-      builder.call
-      expect(temp_dir.join("test/public/500.html").exist?).to be(true)
-    end
-
     it "builds well known security text when security is enabled" do
       builder.call
 
@@ -260,6 +250,21 @@ RSpec.describe Hanamismith::Builders::Core do
       builder.call
 
       expect(temp_dir.join("test/public/.well-known/security.txt").exist?).to be(false)
+    end
+
+    it "builds public HTTP 404 error page" do
+      builder.call
+      expect(temp_dir.join("test/public/404.html").exist?).to be(true)
+    end
+
+    it "builds public HTTP 500 error page" do
+      builder.call
+      expect(temp_dir.join("test/public/500.html").exist?).to be(true)
+    end
+
+    it "builds public robots" do
+      builder.call
+      expect(temp_dir.join("test/public/robots.txt").exist?).to be(true)
     end
 
     it "builds log directory" do
