@@ -1,0 +1,28 @@
+# Specification: https://www.rfc-editor.org/rfc/rfc9309.html
+# Content Signal: https://contentsignals.org
+
+User-Agent: *
+Content-Signal: ai-input=yes, ai-train=no, search=yes
+Allow: /
+
+# AI Training: no
+User-agent: __usage_ai-training
+User-agent: Applebot-Extended
+User-agent: CCBot
+User-agent: ClaudeBot
+User-agent: Google-Extended
+User-agent: GPTBot
+User-agent: meta-externalagent
+Content-Signal: ai-train=no
+Disallow: /
+
+# AI Search: yes
+User-agent: OAI-SearchBot
+User-agent: ChatGPT-User
+User-agent: Claude-SearchBot
+User-agent: Claude-User
+User-agent: PerplexityBot
+User-agent: Perplexity-User
+Content-Signal: ai-input=yes, ai-train=no, search=yes
+Allow: /
+
