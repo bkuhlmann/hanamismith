@@ -23,7 +23,6 @@ test/Procfile
 test/Procfile.dev
 test/README.adoc
 test/Rakefile
-test/VERSIONS.adoc
 test/app/action.rb
 test/app/assets/css/colors.css
 test/app/assets/css/defaults.css
