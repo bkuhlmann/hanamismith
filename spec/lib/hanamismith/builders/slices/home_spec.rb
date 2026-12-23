@@ -29,7 +29,7 @@ RSpec.describe Hanamismith::Builders::Slices::Home do
         # auto_register: false
 
         module Home
-          # The slice base action.
+          # The slice root action.
           class Action < Test::Action
           end
         end
@@ -41,7 +41,7 @@ RSpec.describe Hanamismith::Builders::Slices::Home do
         # auto_register: false
 
         module Home
-          # The home repository.
+          # The slice root repository.
           class Repository < Test::Repository
           end
         end
@@ -53,7 +53,7 @@ RSpec.describe Hanamismith::Builders::Slices::Home do
         # auto_register: false
 
         module Home
-          # The slice base view.
+          # The slice root view.
           class View < Test::View
             config.layouts_dir = Hanami.app.root.join "app/templates/layouts"
           end
@@ -67,7 +67,7 @@ RSpec.describe Hanamismith::Builders::Slices::Home do
 
         module Home
           module Views
-            # The slice view context.
+            # The slice root context.
             class Context < Hanami::View::Context
               include Deps[app_assets: "app.assets"]
             end
