@@ -99,7 +99,7 @@ RSpec.describe Hanamismith::Builders::Bundler do
           gem "hanami-view", "~> 3.1"
           gem "bootsnap", "~> 1.24"
           gem "dry-monads", "~> 1.11"
-          gem "refinements", "~> 14.3"
+          gem "refinements", "~> 15.0"
 
           group :quality do
             gem "rubocop-sequel", "~> 0.4"
