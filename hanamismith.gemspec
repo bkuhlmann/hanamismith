@@ -27,7 +27,7 @@ Gem::Specification.new do |spec|
   spec.add_dependency "cogger", "~> 2.3"
   spec.add_dependency "containable", "~> 3.0"
   spec.add_dependency "dry-monads", "~> 1.11"
-  spec.add_dependency "dry-schema", "~> 1.15"
+  spec.add_dependency "dry-schema", "~> 1.17"
   spec.add_dependency "etcher", "~> 4.3"
   spec.add_dependency "htmx", "~> 4.0"
   spec.add_dependency "infusible", "~> 5.0"
