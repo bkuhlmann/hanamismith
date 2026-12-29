@@ -103,7 +103,7 @@ RSpec.describe Hanamismith::Builders::Bundler do
 
           group :quality do
             gem "rubocop-sequel", "~> 0.4"
-            gem "caliber", "~> 0.99"
+            gem "caliber", "~> 0.102"
             gem "git-lint", "~> 12.0"
             gem "reek", "~> 6.6", require: false
             gem "simplecov", "~> 1.4", require: false
