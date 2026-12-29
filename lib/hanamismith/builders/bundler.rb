@@ -61,7 +61,7 @@ module Hanamismith
           gem "dry-schema", "~> 1.17"
           gem "dry-types", "~> 1.9"
           gem "dry-validation", "~> 1.11"
-          gem "htmx", "~> 4.0"
+          gem "htmx", "~> 5.0"
           gem "i18n", "~> 1.15"
           gem "puma", "~> 8.0"
           gem "rack-attack", "~> 6.8"
