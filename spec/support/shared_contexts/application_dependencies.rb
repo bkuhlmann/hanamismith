@@ -12,7 +12,7 @@ RSpec.shared_context "with application dependencies" do
 
   before do
     settings.with! Etcher.call(
-      Hanamismith::Container[:registry].remove_loader(1),
+      Hanamismith::Container[:registry].remove_loader(:xdg),
       author_family_name: "Smith",
       author_given_name: "Jill",
       author_email: "jill@acme.io",
