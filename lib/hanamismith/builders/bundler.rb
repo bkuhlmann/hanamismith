@@ -56,7 +56,7 @@ module Hanamismith
 
       def insert_main
         with_template.insert_after "source", <<~CONTENT
-          gem "cogger", "~> 2.4"
+          gem "cogger", "~> 3.0"
           gem "core", "~> 4.0"
           gem "dry-schema", "~> 1.17"
           gem "dry-types", "~> 1.9"
